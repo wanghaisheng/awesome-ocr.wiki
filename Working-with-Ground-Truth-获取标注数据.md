@@ -1,12 +1,32 @@
+为了训练ocrpy，你需要一行行文本的图片和[标注数据](https://en.wikipedia.org/wiki/Ground_truth),比如正确的原文的文本。另外，标注数据可以用来估计错误率，也就是识别的准确率。也可以通过校对命令行[`ocropus-gtedit`](https://github.com/tmbdev/ocropy/blob/master/ocropus-gtedit)输出的结果来手动生成标注数据。
+
 For training ocropy one needs images of lines of text along with [ground truth](https://en.wikipedia.org/wiki/Ground_truth), i.e. the correct transcriptions. Moreover, the ground truth can be used to estimate the error rate resp. the accuracy of the recognition. It is possible to manually generate the ground truth by correcting the recognized text using the command [`ocropus-gtedit`](https://github.com/tmbdev/ocropy/blob/master/ocropus-gtedit).
 
 ## File structure
 
+'ocrpy'项目的文件夹和文件结构遵循如下固定的规则：假设你把某本书的图片都放在同一个文件夹下。对于书的每一页都新建一个新的子文件夹(4位数字自增 比如 0001)。在这个子文件夹里，对于每一行文本存在这样的几个文件：png后缀格式的图片本身，txt后缀格式的识别后的文本，gt.txt后缀格式的标注数据。最开始 不一定包含所有这些文件。
+
 The file and folder structure in `ocropy` follow some fixed rules: Let us assume you have some images of a book which are all saved in one folder. For each page a new subfolder will be created (incremented as four digits number, e.g. `0001`). In such a subfolder, there exists for each line several files: images (png), recognized text (txt), ground truth text (.gt.txt). Not all of the files are present in the beginning.
+
+调用命令行时，如果处理多个文件，使用诸如`?`或`*`的占位符是很有用的，比如`temp/????/??????.bin.png` 指的是temp文件夹下名称为5位且自增的所有文本对应的图片。
 
 It is useful to use placeholders like `?` or `*` for calling the commands on several files. For example the term `temp/????/??????.bin.png` will refer to all (binarized) images of lines (incremented by a 6-digits number) on all pages (incremented by a 4-digits number) in the folder temp.
 
 ## Correction page
+
+在执行完 `ocropy-rpred`命令后，可以创建一个校对页面，比如
+```
+> ocropus-gtedit html temp/????/??????.bin.png -o temp-correction.html
+```
+注意运行该命令的前提假设是图片文件和识别后的txt文件都已经存在。详细的流程参考https://github.com/tmbdev/ocropy/blob/master/run-test的例子。可以使用firefox来打开该校对页面。
+```
+> firefox temp-correction.html &
+```
+![correction](https://cloud.githubusercontent.com/assets/5199995/11749876/88511cac-a030-11e5-9f41-3193c00e9de1.jpg)
+
+你可以看到所有文本行的图片，每行下面都有一排识别后的文本。可以通过输入框中识别后的文本进行校对获得标注数据。比如，上面的例子中应该在`REVIEW`中增加缺少的字符`I` 。你可以将结果重新保存成html页面。
+
+
 
 We can create a correction page after we have run `ocropy-rpred`, e.g.
 ```
