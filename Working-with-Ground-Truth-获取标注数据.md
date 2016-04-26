@@ -43,6 +43,12 @@ You see the images of all the text lines and below each line there is the recogn
 
 ## Extract ground truth
 
+最后一步是提取标注数据，比如，每一行所对应的正确的文本。可通过如下命令来生成`.gt.txt`的所有文件。
+```
+> ocropus-gtedit extract temp-correction.html
+```
+
+
 Last step is to extract the ground truth, i.e. the correct transcription for each line. This can be done with the command:
 ```
 > ocropus-gtedit extract temp-correction.html
