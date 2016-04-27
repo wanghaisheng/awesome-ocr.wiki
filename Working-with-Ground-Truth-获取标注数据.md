@@ -1,3 +1,4 @@
+[原始链接]([https://github.com/tmbdev/ocropy/wiki/Working-with-Ground-Truth](https://github.com/tmbdev/ocropy/wiki/Working-with-Ground-Truth))
 为了训练ocrpy，你需要一行行文本的图片和[标注数据](https://en.wikipedia.org/wiki/Ground_truth),比如正确的原文的文本。另外，标注数据可以用来估计错误率，也就是识别的准确率。也可以通过校对命令行[`ocropus-gtedit`](https://github.com/tmbdev/ocropy/blob/master/ocropus-gtedit)输出的结果来手动生成标注数据。
 
 For training ocropy one needs images of lines of text along with [ground truth](https://en.wikipedia.org/wiki/Ground_truth), i.e. the correct transcriptions. Moreover, the ground truth can be used to estimate the error rate resp. the accuracy of the recognition. It is possible to manually generate the ground truth by correcting the recognized text using the command [`ocropus-gtedit`](https://github.com/tmbdev/ocropy/blob/master/ocropus-gtedit).
