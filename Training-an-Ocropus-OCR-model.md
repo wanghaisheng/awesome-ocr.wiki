@@ -6,7 +6,7 @@
 
 In the [last post](http://www.danvk.org/2015/01/09/extracting-text-from-an-image-using-ocropus.html), we walked through the steps in the [Ocropus](https://github.com/tmbdev/ocropy) OCR pipeline. We extracted text from images like this:
 
-<div class="center">![](/images/ocropus/start.png)</div>
+![](/images/ocropus/start.png)
 
 The results using the default model were passable but not great:
 
@@ -29,8 +29,8 @@ Ocropus trains its model using [supervised learning](http://en.wikipedia.org/wik
 
 This is tedious and involves a lot of typing. Amazon's [Mechanical Turk](https://www.mturk.com/mturk/welcome) is a popular way of farming out small tasks like this, but I prefer to do the transcription myself using [localturk](http://www.danvk.org/wp/2013-04-20/generating-training-data/index.html). It doesn't take as long as you might think (I typed 800 lines in about an hour and 20 minutes). And it has the benefit of forcing you to look at a large sample of your data, something that's likely to lead to insights.
 
-<div class="center">![](/images/ocropus/localturk.png)  
-_(localturk in action)_</div>
+![](/images/ocropus/localturk.png)  
+_(localturk in action)_
 
 I used [this template](https://gist.github.com/danvk/abec6e0c7657e2c8e86f) for the transcription. Ocropus expects truth data to be in `.gt.txt` files with the same name as the PNG files for the lines. For example:
 
@@ -73,7 +73,7 @@ Here's a video that Thomas, the Ocropus developer, put together. It shows the ne
 
 For my first model, I used 400 of the labeled lines as training data and held out the other 400 as test data. Ocropus saves models to disk every 1000 iterations, so it's simple to evaluate the model's performance as it learns:
 
-<div class="center">![](/images/ocropus/err-train-test.png)</div>
+![](/images/ocropus/err-train-test.png)
 
 The error rate starts high (over 50%) but quickly comes down to about 2% after 10,000 iterations, eventually hitting a minimum of 0.96% at 16,000 iterations.
 
@@ -87,7 +87,7 @@ In any case, it's important to generate a chart like this. Choosing the wrong mo
 
 You'd expect that training on more data would yield a better model. So for my next model, I trained on all 800 labeled images (rather than just 400). I didn't have a test set. Here's what the error rate looked like:
 
-<div class="center">![](/images/ocropus/err-train800.png)</div>
+![](/images/ocropus/err-train800.png)
 
 This doesn't make much sense to me. The lowest error rate on the 800 training images is 3.59%. But the model from the previous section achieved an error rate of 2.58% on the same data set (average of 0.96% and 4.20%). And it only saw half the data! How is that possible? Maybe this model just had bad luck.
 
@@ -95,7 +95,7 @@ There's the same pattern as before of occasional spikes in error rate. More dist
 
 Here's another model that I trained for even longer:
 
-<div class="center">![](/images/ocropus/err-typewriter.png)</div>
+![](/images/ocropus/err-typewriter.png)
 
 It achieves an error rate of 0.89% at iteration 33,000, then spikes to over 15% at 37,000\. It eventually gets back down to 0.85% after 53,000 iterations, then starts spiking again. By the time I stopped it, I was again seeing lots of `FloatingPointErrors`.
 
@@ -117,7 +117,7 @@ You train on top of an existing model using the `--load` option:
 
 Here's what the error rate looks like:
 
-<div class="center">![](/images/ocropus/err-default.png)</div>
+![](/images/ocropus/err-default.png)
 
 Now we're getting somewhere: the error rate gets all the way down to 0.277%!
 
@@ -125,7 +125,7 @@ Something interesting happens when you get the error rate significantly below 1%
 
 Even crazier, there were typos in the original images that I subconsciously corrected:
 
-<div class="center">![](/images/ocropus/milstein-typo.png)</div>
+![](/images/ocropus/milstein-typo.png)
 
 (Look at the second to last word.)
 
@@ -142,11 +142,10 @@ A model with a 0.2% error rate is good enough to produce readable text. For exam
 
 i.e. it's perfect. Here's the output of the Neural Net for the last line:
 
-<div class="center">![](/images/ocropus/new-network.png)</div>
+![](/images/ocropus/new-network.png)
 
 Compare that to what it was before:
-
-<div class="center">![](/images/ocropus/network-labeled.png)</div>
+![](/images/ocropus/network-labeled.png)
 
 There's still some ambiguity around `5`/`S`, but it makes the right call. The `a` vs `s` error is completely gone.
 
