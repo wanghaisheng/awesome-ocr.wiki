@@ -2,13 +2,11 @@
 
 
 
-
-
-In the [last post](http://www.danvk.org/2015/01/09/extracting-text-from-an-image-using-ocropus.html), we walked through the steps in the [Ocropus](https://github.com/tmbdev/ocropy) OCR pipeline. We extracted text from images like this:
+[上一篇文章Extracting text from an image using Ocropus 使用Ocropus从图片中提取文本](http://www.danvk.org/2015/01/09/extracting-text-from-an-image-using-ocropus.html),我们了解了 [Ocropus](https://github.com/tmbdev/ocropy) OCR 处理的过程.从如下的图片中提取到文字:
 
 ![](http://www.danvk.org/images/ocropus/start.png)
 
-The results using the default model were passable but not great:
+使用默认的模型得到的结果说得过去但不是很理想:
 ```
 
     O1inton Street, aouth from LIYingston Street.
@@ -18,25 +16,26 @@ The results using the default model were passable but not great:
 
 ```
 
-Over the [larger corpus](http://digitalgallery.nypl.org/nypldigital/dgdivisionbrowseresult.cfm?div_id=hh) of images, the error rate was around 10%. The default model has never seen typewriter fonts, nor has it seen ALLCAPS text, both of which figure prominently in this collection. So its poor performance comes as no surprise.
+对于[larger corpus](http://digitalgallery.nypl.org/nypldigital/dgdivisionbrowseresult.cfm?div_id=hh) 中的图片,识别错误率大约在10%左右。默认模型没有遇到过打印字体，也没用处理过ALLCAPS 文本，而在这个语料库里却占了相当的比重。因此识别的准确率低是理所应当的。
 
-In this post I'll walk through the process of training an Ocropus model to recognize the typewritten text in this collection. By the end of this post, the performance will be extremely good.
+这篇文章我会介绍如何训练一个**Ocropus** 模型来识别我们的图片语料库中的印刷体文本。文章的最后，可以看到识别的效果特别好
+
 
 ### Generating truth data
 
-Ocropus trains its model using [supervised learning](http://en.wikipedia.org/wiki/Supervised_learning): it requires images of lines along with correct transcriptions. If you're trying to recognize a known font, you can generate arbitrary amounts of labeled data (using `ocropus-linegen`). But in our case, we have to label some images by hand.
+Ocropus 使用[supervised learning](http://en.wikipedia.org/wiki/Supervised_learning)方法来训练模型:需要一行行的文本图片外加正确的文本。如果你试图识别一种已知的字体，你可以使用`ocropus-linegen`生成任意数量的标记数据。但在我们的案例中，必须手动标记图片。
 
-This is tedious and involves a lot of typing. Amazon's [Mechanical Turk](https://www.mturk.com/mturk/welcome) is a popular way of farming out small tasks like this, but I prefer to do the transcription myself using [localturk](http://www.danvk.org/wp/2013-04-20/generating-training-data/index.html). It doesn't take as long as you might think (I typed 800 lines in about an hour and 20 minutes). And it has the benefit of forcing you to look at a large sample of your data, something that's likely to lead to insights.
-
+标记工作是很冗长的，需要进行大量的输入。亚马逊的[Mechanical Turk](https://www.mturk.com/mturk/welcome)适合此类任务，但我们更倾向于使用[localturk](http://www.danvk.org/wp/2013-04-20/generating-training-data/index.html)手动完成。
+耗时并不像你所想像的那么夸张，我输入了800行花了大约1小时二十分钟。同时标记工作的好处在于你不得不浏览大量的数据样本，也能帮助你更好的理解数据。
 ![](http://www.danvk.org/images/ocropus/localturk.png)  
 _(localturk in action)_
 
-I used [this template](https://gist.github.com/danvk/abec6e0c7657e2c8e86f) for the transcription. Ocropus expects truth data to be in `.gt.txt` files with the same name as the PNG files for the lines. For example:
+我使用[该模板](https://gist.github.com/danvk/abec6e0c7657e2c8e86f)来完成转录。 Ocropus 要求真实数据保存在后缀为 `.gt.txt`的文件，且和原始PNG图片同名，比如： 
 
 *   `book/0001/010001.png`
 *   `book/0001/010001.gt.txt`
 
-It's important that you transcribe _lines_, not entire pages. I initially transcribed pages and tried to have Ocropus learn on them, but this doesn't work at all.
+你只转录单行文本，而非整个页面是很重要的。最开始我是转录的整个页面。想让 Ocropus 学习这些页面，但根本行不通。
 
 ### Training a model
 
