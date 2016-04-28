@@ -210,7 +210,44 @@ This has five outputs:
 
 Ocropus 使用 [LSTM RNN](http://en.wikipedia.org/wiki/Long_short_term_memory) 来学习这种对应关系。默认的模型包含48个输入，单个隐藏层中200个节点和249个输出。
 
-神经网络的输入是像素的列。图片中的列从左到右一次一个被喂给神经网络。输出是每个可能字符的打分。对于上图中的字符A的列
+神经网络的输入是像素的列。图片中的列从左到右一次一个被喂给神经网络。输出是每个可能字符的打分。当我们把上图中的字符A的列输入到神经网络，期望得到we'd hope to see a spike from the A output.
+输出结果如下所示：
+![](http://www.danvk.org/images/ocropus/network.png)
+图中底部为神经网络的输出。文本中的列与输出矩阵一一对应。输出中的每一行代表一个不同的字符，从上到下按字母排列。红色代表强响应，蓝色代表弱响应。The red streak under the A is a strong response in the A row
+
+响应从中间某个部位开始到每个字符的右半边，直到神经网络确定匹配到这个字符。为了提取文本，你要在整张图片中寻找maxima。
+在这个例子里，最终得到的文本为：**Auguat S, 1934.**
+![](http://www.danvk.org/images/ocropus/network-labeled.png)
+看一下模型弄错的字符是很有意思的。比如**August**中的**s**在**a**对应的行显示一个强响应，同时在正确的**s**行存在一个弱响应。同样的**5**也被当做**S**.
+
+我提交的第一个[补丁](https://github.com/tmbdev/ocropy/issues/16)就是让 Ocropus 能够输出更多character calls的元数据。尽管图片中并没有过多信息足以区分**Auguat** 和**August**, 在后续处理过程中使用字典应该能清楚的确定是后面一个结果。
+
+使用默认模型得到的结果如下:
+![](http://www.danvk.org/images/ocropus/line1.png)
+→ O1inton Street, aouth from LIYingston Street.
+![](http://www.danvk.org/images/ocropus/line2.png)
+→ P. L. Sperr.
+![](http://www.danvk.org/images/ocropus/line3.png)
+→ NO REPODUCTIONS.
+![](http://www.danvk.org/images/ocropus/line4.png)
+→ Auguat S, 1934.
+
+这个结果还行，但不是很理想，Ocropus 网站上给出的原因是：
+>目前所训练得到的 ocropus-rpred 模型对于某些情况处理的部署很好，主要是由于在目前的训练数据中不存在这些数据。包括了所有大写的文本，特殊字符如"?"，印刷字体，上标和下标。在后续的版本中会进行修复，当然，也欢迎大家贡献训练好的模型。
+
+在下一篇[文章](http://www.danvk.org/2015/01/11/training-an-ocropus-ocr-model.html)可以通过训练自己的模型来解决这个问题
+
+The command to make predictions is:
+```
+ocropus-rpred -m en-default.pyrnn.gz book/0001/*.png
+```
+I believe the r stands for "RNN" as in "Recurrent Neural Net".
+
+The outputs are book/0001/01000{1,2,3,4}.txt.
+
+If you want to see charts like the one above, pass --show or --save.
+
+
 After all that prep work, we can finally get to the fun part: character recognition using a Neural Net.
 
 The problem is to perform this mapping:
@@ -223,6 +260,99 @@ Ocropus uses an LSTM Recurrent Neural Net to learn this mapping. The default mod
 The inputs to the network are columns of pixels. The columns in the image are fed into the network, one at a time, from left to right. The outputs are scores for each possible letter. As the columns for the A in the image above are fed into the net, we'd hope to see a spike from the A output.
 
 Here's what the output looks like:
+![](http://www.danvk.org/images/ocropus/network.png)
 
+The image on the bottom is the output of the network. Columns in the text and the output matrix correspond to one another. Each row in the output corresponds to a different letter, reading alphabetically from top to bottom. Red means a strong response, blue a weaker response. The red streak under the A is a strong response in the A row.
 
+The responses start somewhere around the middle to right half of each letter, once the net has seen enough of it to be confident it's a match. To extract a transcription, you look for maxima going across the image.
 
+In this case, the transcription is **Auguat S, 1934.**:
+![](http://www.danvk.org/images/ocropus/network-labeled.png)
+
+It's interesting to look at the letters that this model gets wrong. For example, the s in August produces the strongest response on the a row. But there's also a (smaller) response on the correct s row. There's also considerable ambiguity around the 5, which is transcribed as an S.
+
+My #1 [feature request](https://github.com/tmbdev/ocropy/issues/16) for Ocropus is for it to output more metadata about the character calls. While there might not be enough information in the image to make a clear call between Auguat and August, a post-processing step with a dictionary would clearly prefer the latter.
+
+The transcriptions with the default model are:
+![](http://www.danvk.org/images/ocropus/line1.png)
+→ O1inton Street, aouth from LIYingston Street.
+![](http://www.danvk.org/images/ocropus/line2.png)
+→ P. L. Sperr.
+![](http://www.danvk.org/images/ocropus/line3.png)
+→ NO REPODUCTIONS.
+![](http://www.danvk.org/images/ocropus/line4.png)
+→ Auguat S, 1934.
+This is passable, but not great. The Ocropus site explains why:
+>There are some things the currently trained models for ocropus-rpred will not handle well, largely because they are nearly absent in the current training data. That includes all-caps text, some special symbols (including "?"), typewriter fonts, and subscripts/superscripts. This will be addressed in a future release, and, of course, you are welcome to contribute new, trained models.
+
+We'll fix this in the next post by training our own model.
+
+The command to make predictions is:
+```
+ocropus-rpred -m en-default.pyrnn.gz book/0001/*.png
+```
+I believe the r stands for "RNN" as in "Recurrent Neural Net".
+
+The outputs are book/0001/01000{1,2,3,4}.txt.
+
+If you want to see charts like the one above, pass --show or --save.
+
+## Extracting the text
+马上就要大功告成了！
+从 Ocropus中 获得文本文件的一种方法是把所有文本文件串联起来。
+```
+cat book/????/??????.txt > ocr.txt
+```
+这些文件都是按照字母顺序排列的，应该能得到正确的结果。
+在实际应用中，我发现 Ocropus 所使用的行的顺序与我所想要的不一样。比如，我认为**August 5, 1934. ** 应该是图片中的第二行而非第四行。
+
+Ocropus 中有一个 **ocropus-hocr** 的工具，可以将输出转换成 [hOCR格式](http://en.wikipedia.org/wiki/HOCR).
+使用这个工具可以得到每个文本框的边界。
+```
+$ ocropus-hocr -o book/book.html book/0001.bin.png
+$ cat book/book.html
+...
+<div class='ocr_page' title='file book/0001.bin.png'>
+<span class='ocr_line' title='bbox 3 104 607 133'>O1inton Street, aouth from LIYingston Street.</span><br />
+<span class='ocr_line' title='bbox 3 22 160 41'>P. L. Sperr.</span><br />
+<span class='ocr_line' title='bbox 1 1 228 19'>NO REPODUCTIONS.</span><br />
+<span class='ocr_line' title='bbox 377 67 579 88'>Auguat S, 1934.</span><br />
+</div>
+...
+```
+Ocropus 倾向于从左到右而非从上到下读取文本。由于我(作者)的图片只有一行文本，我会优先选择从上到下的顺序，我写了一个[小工具](https://github.com/danvk/oldnyc/blob/master/ocr/tess/extract_ocropy_text.py)来达到这个目的。
+
+We're on the home stretch!
+
+One way to get a text file out of Ocropus is to concatenate all the transcribed text files:
+```
+cat book/????/??????.txt > ocr.txt
+```
+The files are all in alphabetical order, so this should do the right thing.
+
+In practice, I found that I often disagreed with the line order that Ocropus chose. For example, I'd say that **August 5, 1934. ** is the second line of the image we've been working with, not the fourth.
+
+Ocropus comes with an **ocropus-hocr** tool which converts its output to [hOCR format](http://en.wikipedia.org/wiki/HOCR), an HTML-based format designed by Thomas Breuel, who also developed Ocropus.
+
+We can use it to get bounding boxes for each text box:
+```
+$ ocropus-hocr -o book/book.html book/0001.bin.png
+$ cat book/book.html
+...
+<div class='ocr_page' title='file book/0001.bin.png'>
+<span class='ocr_line' title='bbox 3 104 607 133'>O1inton Street, aouth from LIYingston Street.</span><br />
+<span class='ocr_line' title='bbox 3 22 160 41'>P. L. Sperr.</span><br />
+<span class='ocr_line' title='bbox 1 1 228 19'>NO REPODUCTIONS.</span><br />
+<span class='ocr_line' title='bbox 377 67 579 88'>Auguat S, 1934.</span><br />
+</div>
+...
+```
+Ocropus tends to read text more left to right than top to bottom. Since I know my images only have one column of text, I'd prefer to emphasize the top-down order. I wrote a small tool to reorder the text in the way I wanted.
+
+## Conclusions
+
+至少目前来看，整体结果不是很理想(~10%的错误率)。[下篇文章](http://www.danvk.org/2015/01/11/training-an-ocropus-ocr-model.html)中会介绍如何训练一个新的LSTM 模型。
+
+Congrats on making it this far! We've walked through the steps of running the Ocropus pipeline.
+
+The overall results aren't good (~10% of characters are incorrect), at least not yet. In the [next post](http://www.danvk.org/2015/01/11/training-an-ocropus-ocr-model.html), I'll show how to train a new LSTM model that completely destroys this problem.
