@@ -39,13 +39,13 @@ _(localturk in action)_
 
 ### Training a model
 
-Ocropus trains a model by learning from its mistakes. It transcribes the text in a line, then adjusts the weights in the Neural Net to compensate for the errors. Then it does this again for the next line, and the next, and so on. When it gets to the last line of labeled data, it starts over again. As it loops through the training data over and over again, the model gets better and better.
+Ocropus 通过从它犯的错中学习来训练模型。在转录单行文本中的字符时，然后在神经网络中调整权重来弥补错误。然后在这样处理下一行，以此往复。当处理到标记数据的最后一行，又重头开始。随着对训练数据不断的迭代，所得到的模型会越来越好。
 
 ```
     ocropus-rtrain -o modelname book*/????/*.bin.png
 ```
 
-This produces lots of output like this:
+过程中会产生大量如下的输出:
 
 ```
 
@@ -61,39 +61,38 @@ This produces lots of output like this:
 
 ```
 
-`TRU` is the truth data. `OUT` is the output of the model. `ALN` is a variant of the model output which is aligned to the truth data. It's used to adjust the model weights more precisely. It typically looks better than the model output, especially in early iterations. It lets you know that you're making progress.
+`TRU` 代表真实数据。 `OUT` 是输出的模型。 `ALN` 是输出的模型与真实数据对齐之后的变种。用来更加精确的来调整模型的权重。通常该模型会比输出模型看起来效果要好，特别是在初期的迭代过程中。你可以从中得知你的模型是在进步的。
+
+下面的视频是 Ocropus 的开发者Thomas 整理的，演示了在学习单张图片时的输出。
 
 Here's a video that Thomas, the Ocropus developer, put together. It shows the network's output for a single image as it learns (see the [YouTube page](https://www.youtube.com/watch?v=czG5Jk9iC7c) for explanations of the different charts):
 
-<div class="center"><iframe src="//www.youtube.com/embed/czG5Jk9iC7c" allowfullscreen="" frameborder="0" height="315" width="560"></iframe></div>
-
-For my first model, I used 400 of the labeled lines as training data and held out the other 400 as test data. Ocropus saves models to disk every 1000 iterations, so it's simple to evaluate the model's performance as it learns:
+在我的第一个模型里，我把400行标记数据作为训练数据，其他400行作为测试数据。每经过1000次迭代，Ocropus就把模型保存到硬盘上，因此在学习过程中要评估模型的效果是很方便的：
 
 ![](http://www.danvk.org/images/ocropus/err-train-test.png)
 
-The error rate starts high (over 50%) but quickly comes down to about 2% after 10,000 iterations, eventually hitting a minimum of 0.96% at 16,000 iterations.
+起初错误率很高(超过50%)，但在迭代10000次之后很快降到2%，在16000次迭代之后最终降到0.96$%。
 
-The error rate on the test set is consistently about 3% higher than that on the training set. The best error rate on the test set was 4.20%.
+对于测试集错误率一直比训练集要高3%或者更多。对于测试集错误率最低是4.2%/
 
-There's a lot of variation in the error rate. You might expect it to slowly decrease over time, but that's not at all the case. I'm not quite sure how to interpret this. Does the error rate spike at 17,000 iterations because the model tries to jolt itself out of a local minimum? Is it just randomness?
+错误率存在诸多变数。你可能期望其随着时间慢慢降低，但并不总是这样子. 我也不确定该如何来解释。I'm not quite sure how to interpret this. Does the error rate spike at 17,000 iterations because the model tries to jolt itself out of a local minimum? Is it just randomness?
 
-In any case, it's important to generate a chart like this. Choosing the wrong model could lead to needlessly bad performance.
+任何案例中，都应该生成类似这样的图表。选择一个错误的模型会带来无休止的很差的效果。
 
 ### Training with more data.
-
-You'd expect that training on more data would yield a better model. So for my next model, I trained on all 800 labeled images (rather than just 400). I didn't have a test set. Here's what the error rate looked like:
+你可能会认为在更多数据基础上进行训练会得到一个更好的模型。于是，在后面的模型里，我用了所有800张标记图片来训练，这样子就没有测试集了。错误率如下所示:
 
 ![](http://www.danvk.org/images/ocropus/err-train800.png)
 
-This doesn't make much sense to me. The lowest error rate on the 800 training images is 3.59%. But the model from the previous section achieved an error rate of 2.58% on the same data set (average of 0.96% and 4.20%). And it only saw half the data! How is that possible? Maybe this model just had bad luck.
+完全不能理解。用800张图片训练得到的最低错误率为3.59%.但 上一次训练得到的模型错误率为2.58% (average of 0.96% and 4.20%).而且只用了一半的数据，这是什么原因呢。也许只是模型自己运气不好。
 
 There's the same pattern as before of occasional spikes in error rate. More disturbing, after around 40,000 iterations, I started seeing lots of [FloatingPointErrors](https://github.com/tmbdev/ocropy/issues/5). It's unclear to me exactly what this means. Perhaps the model is diverging?
 
-Here's another model that I trained for even longer:
+下面的模型我训练了更长时间:
 
 ![](http://www.danvk.org/images/ocropus/err-typewriter.png)
 
-It achieves an error rate of 0.89% at iteration 33,000, then spikes to over 15% at 37,000\. It eventually gets back down to 0.85% after 53,000 iterations, then starts spiking again. By the time I stopped it, I was again seeing lots of `FloatingPointErrors`.
+在迭代33，000次时达到了0.89%的错误率，然后在37,000次时跳到15%。最终在53,000次时下降到0.85%，接着又反复。在我停止训练的时候，，我又看到大量的 `FloatingPointErrors`.
 
 The point of all this is that the error rates are quite erratic, so you need to look at them before choosing which model you use!
 
