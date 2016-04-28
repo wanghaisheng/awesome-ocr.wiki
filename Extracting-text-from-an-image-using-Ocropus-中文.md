@@ -1,3 +1,6 @@
+使用Ocropus从图片中提取文本
+
+
 在上一篇[文章](http://www.danvk.org/2015/01/07/finding-blocks-of-text-in-an-image-using-python-opencv-and-numpy.html)中，我介绍了一种方法从图片中提取只包含文本的那部分。最终的效果如下：
 ![](http://www.danvk.org/images/ocropus/start.png)
 
