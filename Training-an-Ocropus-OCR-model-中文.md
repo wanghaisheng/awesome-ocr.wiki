@@ -103,7 +103,7 @@ The point of all this is that the error rates are quite erratic, so you need to 
 即使[默认的Ocropus model](http://www.tmbdev.net/) 并没有遇到过印刷体或ALLCAPS，它也处理了很多拉丁字符和英语单词之间关联关系。我觉得 Ocropus的作者训练出来的模型是要比我自己的好。
 
 
-You train on top of an existing model using the `--load` option:
+使用 `--load` 参数可以在现有模型基础上进行训练:
 
 ```
 
@@ -111,21 +111,21 @@ You train on top of an existing model using the `--load` option:
 
 ```
 
-Here's what the error rate looks like:
+错误率如下所示:
 
 ![](http://www.danvk.org/images/ocropus/err-default.png)
 
-Now we're getting somewhere: the error rate gets all the way down to 0.277%!
+这样我们看到：错误率一路降到0.277%以下
 
-Something interesting happens when you get the error rate significantly below 1%. The "mistakes" that the model makes are quite likely to be errors that _you_ made while transcribing truth data! I noticed that I misspelled some words and even hallucinated new words like "the" into some of the lines.
+当错误率下降到1%以下的时候是很有意思的。模型所犯的那些"错误"大多是当你在转录真实数据时所产生的错误！我注意到自己拼写错误了一些单词，甚至添加了新的词"the" 到某些行里面。
 
-Even crazier, there were typos in the original images that I subconsciously corrected:
+甚至还有那种原始图片中包含的印刷错误:
 
 ![](http://www.danvk.org/images/ocropus/milstein-typo.png)
 
 (Look at the second to last word.)
 
-A model with a 0.2% error rate is good enough to produce readable text. For example, here's what it produces for the image from the [last post](http://www.danvk.org/2015/01/09/extracting-text-from-an-image-using-ocropus.html):
+错误率0.2%的模型能够产生相当好的文本，比如，如下是从上一篇[文章](http://www.danvk.org/2015/01/09/extracting-text-from-an-image-using-ocropus.html)中得到的结果:
 
 ![](http://www.danvk.org/images/ocropus/line1.png)  
 → `Clinton Street, south from Livingston Street.`  
@@ -147,8 +147,9 @@ There's still some ambiguity around `5`/`S`, but it makes the right call. The `a
 
 ### Conclusions
 
-At this point the model is good enough. If I were to improve it further, I'd either improve my [image cropper](http://www.danvk.org/2015/01/07/finding-blocks-of-text-in-an-image-using-python-opencv-and-numpy.html) or incorporate some kind of spell checking as a post-processing step.
+这样子看模型已经很不错。如果我想进一步改进的话，我宁愿改进 [image cropper](http://www.danvk.org/2015/01/07/finding-blocks-of-text-in-an-image-using-python-opencv-and-numpy.html) 或者整合一些后处理的步骤来做拼写检查。
 
+在训练过程中模型的效果是飘忽不定的。找到一个合适的模型需要大量的试验和错误。
 The behavior of the models as they're trained is sometimes inscrutable. Finding a good one involves a lot of trial and error. To avoid flailing, measure your performance constantly and keep a list of ideas to explore. "Train a model starting with the pre-built one" was item #6 on my list of ideas and it took me a while to get around to trying it. But it was the solution!
 
 If you're feeling lost or frustrated, go generate some more training data. At least you'll be doing something useful.
