@@ -98,9 +98,10 @@ The point of all this is that the error rates are quite erratic, so you need to 
 
 ### Training with the default model
 
-So far we've built our models from scratch. But you can also build on top of an existing model.
+到目前为止，我们从头开始构建了自己的模型。但我们也可以在现成模型的基础上进行构建自己的模型。
 
-Even though it's never seen typewriter text or ALLCAPS, the [default Ocropus model](http://www.tmbdev.net/) presumably knows a lot about Latin characters and the relationship between them in English words. And I trust the Ocropus developers to build a good Ocropus model far more than I trust myself.
+即使[默认的Ocropus model](http://www.tmbdev.net/) 并没有遇到过印刷体或ALLCAPS，它也处理了很多拉丁字符和英语单词之间关联关系。我觉得 Ocropus的作者训练出来的模型是要比我自己的好。
+
 
 You train on top of an existing model using the `--load` option:
 
