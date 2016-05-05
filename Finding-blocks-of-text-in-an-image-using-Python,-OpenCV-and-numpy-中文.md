@@ -2,11 +2,11 @@
 
 ## Finding blocks of text in an image using Python, OpenCV and numpy
 
-<div id="post">
+
 
 As part of an [ongoing project](http://www.danvk.org/wp/2013-02-09/finding-pictures-in-pictures/) with the New York Public Library, I've been attempting to [OCR](http://en.wikipedia.org/wiki/Optical_character_recognition) the text on the back of the [Milstein Collection](http://digitalgallery.nypl.org/nypldigital/dgdivisionbrowseresult.cfm?div_id=hh) images. Here's what they look like:
 
-<div class="center">![](/images/milstein-backing.jpg)</div>
+![](/images/milstein-backing.jpg)
 
 A few things to note:
 
@@ -21,7 +21,7 @@ OCR programs typically have to do some sort of [page-layout analysis](http://en.
 
 The most famous OCR program is [Tesseract](https://code.google.com/p/tesseract-ocr/), a remarkably long-lived open source project developed over the past 20+ years at HP and Google. I quickly noticed that it performed much better on the Milstein images when I manually cropped them down to just the text regions first:
 
-<div class="center">![](/images/cropping.png)</div>
+![](/images/cropping.png)
 
 So I set out to write an image cropper: a program that could automatically find the green rectangle in the image above. This turned out to be surprisingly hard!
 
@@ -110,16 +110,6 @@ In conclusion, I found this to be a surprisingly tricky problem, but I'm happy w
 
 In the next post, I'll talk about my experience running OCR tools over these cropped images.
 
-</div>
 
-</div>
 
 Please leave comments! It's what makes writing worthwhile.
-
-<script type="text/javascript">function getDisqusId(pathname) { // For some reason the URL sometimes has "////" in it. Collapse all but one. return pathname.replace(/\/\/+/g, '/'); } /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */ var disqus_shortname = 'danvk'; // required: replace example with your forum shortname var layout_id = null; var disqus_identifier = layout_id || getDisqusId(document.location.pathname); // agnostic to host, SSL var disqus_url = 'https://danvk.github.io/' + disqus_identifier; /* * * DON'T EDIT BELOW THIS LINE * * */ (function() { var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true; dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js'; (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq); })();</script>
-
-<noscript>Please enable JavaScript to view the [comments powered by Disqus.](http://disqus.com/?ref_noscript)</noscript>
-
-[comments powered by <span class="logo-disqus">Disqus</span>](http://disqus.com)</div>
-
-<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o), m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m) })(window,document,'script','//www.google-analytics.com/analytics.js','ga'); ga('create', 'UA-769809-1', 'auto'); ga('send', 'pageview');</script>
