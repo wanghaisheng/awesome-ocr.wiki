@@ -2,11 +2,11 @@
 
 ## Finding blocks of text in an image using Python, OpenCV and numpy
 
-<div id="post">
+
 
 As part of an [ongoing project](http://www.danvk.org/wp/2013-02-09/finding-pictures-in-pictures/) with the New York Public Library, I've been attempting to [OCR](http://en.wikipedia.org/wiki/Optical_character_recognition) the text on the back of the [Milstein Collection](http://digitalgallery.nypl.org/nypldigital/dgdivisionbrowseresult.cfm?div_id=hh) images. Here's what they look like:
 
-<div class="center">![](/images/milstein-backing.jpg)</div>
+![](http://www.danvk.org/images/milstein-backing.jpg)
 
 A few things to note:
 
@@ -21,7 +21,7 @@ OCR programs typically have to do some sort of [page-layout analysis](http://en.
 
 The most famous OCR program is [Tesseract](https://code.google.com/p/tesseract-ocr/), a remarkably long-lived open source project developed over the past 20+ years at HP and Google. I quickly noticed that it performed much better on the Milstein images when I manually cropped them down to just the text regions first:
 
-<div class="center">![](/images/cropping.png)</div>
+![](http://www.danvk.org/images/cropping.png)
 
 So I set out to write an image cropper: a program that could automatically find the green rectangle in the image above. This turned out to be surprisingly hard!
 
@@ -31,7 +31,7 @@ The best we can do is come up with ways of breaking down the problem in terms of
 
 First off, I applied the [canny edge detector](http://en.wikipedia.org/wiki/Canny_edge_detector) to the image. This produces white pixels wherever there's an edge in the original image. It yields something like this:
 
-<div class="center">![](/images/edges.png)</div>
+<div class="center">![](http://www.danvk.org/images/edges.png)</div>
 
 This removes most of the background noise from the image and turns the text regions into bright clumps of edges. It turns the borders into long, crisp lines.
 
@@ -39,13 +39,13 @@ The sources of edges in the image are the borders and the text. To zero in on th
 
 One really effective way to do this is with a [rank filter](http://scikit-image.org/docs/dev/auto_examples/applications/plot_rank_filters.html). This essentially replaces a pixel with something like the median of the pixels to its left and right. The text areas have lots of white pixels, but the borders consist of just a thin, 1 pixel line. The areas around the borders will be mostly black, so the rank filter will eliminate them. Here's what the image looks like after applying a vertical and horizontal rank filter:
 
-<div class="center">![](/images/edges-rankfilter.png)</div>
+<div class="center">![](http://www.danvk.org/images/edges-rankfilter.png)</div>
 
 The borders are gone but the text is still there! Success!
 
 While this is effective, it still leaves bits of text _outside_ the borders (look at the top left and bottom right). That may be fine for some applications, but I wanted to eliminate these because they're typically uninteresting and can confuse later operations. So instead of applying the rank filter, I found the [contours](http://docs.opencv.org/trunk/doc/py_tutorials/py_imgproc/py_contours/py_contours_begin/py_contours_begin.html) in the edge image. These are sets of white pixels which are connected to one another. The border contours are easy to pick out: they're the ones whose [bounding box](http://en.wikipedia.org/wiki/Minimum_bounding_box) covers a large fraction of the image:
 
-<div class="center">![](/images/edges-bordercontour.png)</div>
+<div class="center">![](http://www.danvk.org/images/edges-bordercontour.png)</div>
 
 With polygons for the borders, it's easy to black out everything outside them.
 
@@ -67,7 +67,7 @@ The set of all possible crops is quite large: _W_<sup>2</sup>_H_<sup>2</sup>, wh
 
 The saving grace is that most crops don't make much sense. We can simplify the problem by finding individual chunks of text. To do this, we apply [binary dilation](http://homepages.inf.ed.ac.uk/rbf/HIPR2/dilate.htm) to the de-bordered edge image. This "bleeds" the white pixels into one another. We do this repeatedly until there are only a few connected components. Here's what it looks like:
 
-<div class="center">![](/images/edges-dilated.png)</div>
+<div class="center">![](http://www.danvk.org/images/edges-dilated.png)</div>
 
 As we hoped, the text areas have all bled into just a few components. There are five connected components in this image. The white blip in the top right corresponds to the "Q" in the original image.
 
@@ -77,7 +77,7 @@ There are 2<sup>_N_</sup> possible combinations of subsets to examine. In practi
 
 Here's what that procedure produces for this image:
 
-<div class="center">![](/images/edges-chosen.png)</div>
+<div class="center">![](http://www.danvk.org/images/edges-chosen.png)</div>
 
 The components are ordered as described above. Component #1 contains the most white pixels in the original image. The first four components are accepted and the fifth is rejected because it hurts the F1 score:
 
@@ -89,7 +89,7 @@ The components are ordered as described above. Component #1 contains the most wh
 
 Applying this crop to the original image, you get this:
 
-<div class="center">![](/images/milstein-cropped.jpg)</div>
+<div class="center">![](http://www.danvk.org/images/milstein-cropped.jpg)</div>
 
 That's 875x233, whereas the original was 1328x2048\. That's a **92.5% decrease in the number of pixels, with no loss of text**! This will help any OCR tool focus on what's important, rather than the noise. It will also make OCR run faster, since it can work with smaller images.
 
@@ -103,23 +103,13 @@ I tried several other approaches which didn't work as well. Here are some highli
 
 *   I tried running the images through [unpaper](https://www.flameeyes.eu/projects/unpaper) first, to remove noise and borders. But this only worked some of the time and I found unpaper's interface to be quite opaque and hard to tweak.
 
-*   I ran canny, then calculated row and column sums to optimize the x- & y-coordinates of the crop independently. The text regions did show up clearly in charts of the row sums: ![](/images/milstein-rowsums.png)  
+*   I ran canny, then calculated row and column sums to optimize the x- & y-coordinates of the crop independently. The text regions did show up clearly in charts of the row sums: ![](http://www.danvk.org/images/milstein-rowsums.png)  
     The four spikes are the tops and bottoms of the two borders. The broad elevated region in the middle is the text. Making this more precise turned out to be hard. You lose a lot of structure when you collapse a dimension—this problem turned out to be easier to solve as a single 2D problem than as two 1D problems.
 
 In conclusion, I found this to be a surprisingly tricky problem, but I'm happy with the solution I worked out.
 
 In the next post, I'll talk about my experience running OCR tools over these cropped images.
 
-</div>
 
-</div>
 
 Please leave comments! It's what makes writing worthwhile.
-
-<script type="text/javascript">function getDisqusId(pathname) { // For some reason the URL sometimes has "////" in it. Collapse all but one. return pathname.replace(/\/\/+/g, '/'); } /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */ var disqus_shortname = 'danvk'; // required: replace example with your forum shortname var layout_id = null; var disqus_identifier = layout_id || getDisqusId(document.location.pathname); // agnostic to host, SSL var disqus_url = 'https://danvk.github.io/' + disqus_identifier; /* * * DON'T EDIT BELOW THIS LINE * * */ (function() { var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true; dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js'; (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq); })();</script>
-
-<noscript>Please enable JavaScript to view the [comments powered by Disqus.](http://disqus.com/?ref_noscript)</noscript>
-
-[comments powered by <span class="logo-disqus">Disqus</span>](http://disqus.com)</div>
-
-<script>(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){ (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o), m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m) })(window,document,'script','//www.google-analytics.com/analytics.js','ga'); ga('create', 'UA-769809-1', 'auto'); ga('send', 'pageview');</script>
