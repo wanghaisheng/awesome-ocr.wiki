@@ -113,3 +113,77 @@ In the next post, I'll talk about my experience running OCR tools over these cro
 
 
 Please leave comments! It's what makes writing worthwhile.
+
+
+
+
+作为纽约公共实验室的一个正在开展的项目的一部分，我试图使用ocr来处理Milstein Collection 图片，他们是下面这个样子
+
+有以下一些特点
+
+整个图片外面有一圈黑色的边框，灰色背景纸张，文本在白色纸上
+
+图片只有一小部分包含文本
+
+文本为印刷体，所以是等宽字体，但是印刷体不一定都与语料库相同，有时候单张图片包含两种字体
+
+图片与水平线相比有轻微偏转
+
+手动裁剪成以下形式
+
+
+计算机如何做
+
+
+1、canny edge detector   canny edge detector 精确的边缘检测
+
+在原始图片任何有边缘的地方产生白色像素
+
+这样就去掉了大多数的背景噪音，将文本区域变成白色边块，将边框变成长的线，所以图片的边信息就包含边框和文本，如何去掉边框呢
+
+
+rank filter.
+
+它的本质是从左到右将一个素用用像素的 中位数表示，文本区域有很多白色像素，但边缘只有窄窄的一个像素线，边缘的区域大部分是黑色的，所以rank filter可以去掉边缘，在水平方向和垂直方向应用rank filter后
+
+
+
+
+但是右上方和左下方还是有未清除干净的，而且会影响后续的操作，采用了另外的方法 contours in the edge image
+
+里面白色像素的数量越大越好
+
+外面的框越小越好
+
+这两点有点像召回率和精度的关系，解决二者问题的就是F1 score
+
+简化问题，直接找单独的文本块，对de-bordered 边框图像应用binary dilation  This "bleeds" the white pixels into one another. We do this repeatedly until there are only a few connected components
+
+根据白色像素的数量给各个部门排序
+
+
+第一部份在原始图片中包含最多的白色像素，第四部门被接受，第五部门被拒绝，因为它将降低F 1 score
+
+
+
+
+
+最后得到图片如上
+
+source code here.
+
+如果你需要运行这个程序，你需要安装OpenCV, numpy 和 PIL
+
+作者尝试了其他很多方法效果都不尽人意
+
+    Tesseract   对于有些图片，完全遗失文本文件
+
+    unpaper   利用这个去噪音和边缘，但这个只在某些时候起作用，unpaper接口非常不透明，难以tweak
+
+    计算列和行的和，分别来优化crop的x和y坐标，下面是行和的结果
+
+四个高峰值spikes分别代表两条边的上边缘和下边缘，中间部分就是文本，要更精确的话很困难，当你collapse a dimension你会丢失很多结构，但是作为单独的2维的问题比解决两个1维问题要简单
+
+
+
+
