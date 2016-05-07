@@ -83,6 +83,8 @@ The structure of the text file or org file looks like the following:
 
 
 
+https://github.com/ling0322/webdict
+https://github.com/daya-prac/Rime_custom_dict
 中文词库文本准备
 1.按行切割
 ```
