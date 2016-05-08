@@ -145,11 +145,22 @@ awk '{print $1}' file | sort -u | wc -l
 
 ➜  ocr_text awk '{print $1}' result.txt | sort -u | wc -l 
     1521
+➜  ocr_text awk 'NR==FNR{a[i]=$0;i++}NR>FNR{print a[j]" "$0;j++}' result2.txt result_uniq.txt result3.txt  > result.txt 
+➜  ocr_text wc -l result.txt 
+  352794 result.txt
+➜  ocr_text sort result.txt | uniq -u | wc -l 
+   10735
+➜  ocr_text sort result.txt | uniq -u > result_uniq.txt      
+➜  ocr_text sort result_uniq.txt | uniq -u | wc -l       
+   10735
 
 cat test1.txt | sort | uniq
 
 sort file | uniq -u | wc -l
 ➜  ocr_text sort result.txt| uniq > result_uniq.txt      
+
+➜  ocr_text awk 'NR==FNR{a[i]=$0;i++}NR>FNR{print a[j]" "$0;j++}' result2.txt result_uniq.txt result3.txt  > result.txt 
+
 
 
 http://stackoverflow.com/questions/16327566/unique-lines-in-bash
