@@ -129,4 +129,6 @@ def split_file_by_row(filepath, new_filepath, row_cnt, suffix_type='-d'):
 http://stackoverflow.com/questions/22970951/split-each-line-in-a-text-file-into-new-text-files-via-command-line
 ```
 tr '\n' ' ' < input_filename
+➜  ocr_text tr  ' ' '\n' <单字-1.txt 
+
 ```
