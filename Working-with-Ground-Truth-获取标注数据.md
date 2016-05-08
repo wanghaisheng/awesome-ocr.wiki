@@ -126,3 +126,7 @@ def split_file_by_row(filepath, new_filepath, row_cnt, suffix_type='-d'):
 	return [new_filepath+fn for fn in filelist]
 
 ```
+for((i=140818;i<=140826;i++));do
+    echo $i;
+    grep "$i," data.txt > "${i}.txt"
+done;
