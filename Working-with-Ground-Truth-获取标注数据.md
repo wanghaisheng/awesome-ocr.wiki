@@ -127,8 +127,18 @@ def split_file_by_row(filepath, new_filepath, row_cnt, suffix_type='-d'):
 
 ```
 http://stackoverflow.com/questions/22970951/split-each-line-in-a-text-file-into-new-text-files-via-command-line
+http://stackoverflow.com/questions/21093626/split-file-using-awk
 ```
 tr '\n' ' ' < input_filename
-➜  ocr_text tr  ' ' '\n' <单字-1.txt 
+➜  ocr_text tr  ' ' '\n' <单字-1.txt  > result.txt
+➜  ocr_text wc -l result.txt                      
+ 12373376 result.txt
 
 ```
+awk '{
+  close(fn)
+  fn = $1 ".txt"
+  print >> fn
+  }' TS129.txt 
+
+awk '{print $1}' file | sort -u | wc -l
