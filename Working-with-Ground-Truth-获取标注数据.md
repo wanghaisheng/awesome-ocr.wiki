@@ -149,5 +149,8 @@ awk '{print $1}' file | sort -u | wc -l
 cat test1.txt | sort | uniq
 
 sort file | uniq -u | wc -l
+➜  ocr_text sort result.txt| uniq > result_uniq.txt      
+
+
 http://stackoverflow.com/questions/16327566/unique-lines-in-bash
 http://stackoverflow.com/questions/618378/select-unique-or-distinct-values-from-a-list-in-unix-shell-script
