@@ -1,0 +1,1 @@
+http://nbviewer.jupyter.org/github/tmbdev/clstm/blob/master/misc/text-training.ipynb
