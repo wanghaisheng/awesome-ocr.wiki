@@ -15,3 +15,14 @@ HDF5包含如下的改进：
 
 下面以 UW3-500 Dataset数据集 为例
 
+ERROR 10000 1.03131     3228 3130
+saving best performing network so far xps.clstm error rate:  1.03131
+ERROR 20000 1.12552     3228 2868
+ERROR 30000 0.966178     3228 3341
+saving best performing network so far xps.clstm error rate:  0.966178
+ERROR 40000 1.03395     3228 3122
+ERROR 50000 1.06852     3228 3021
+ERROR 60000 1.08032     3228 2988
+ERROR 70000 1.18502     3228 2724
+ERROR 80000 1.08944     3228 2963
+
