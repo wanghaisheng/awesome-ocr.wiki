@@ -10,3 +10,11 @@ rnn
 json
 utf8
 torchRBM
+
+```
+luarocks install image
+luarocks install image
+luarocks install image
+luarocks install image
+luarocks install image
+```
