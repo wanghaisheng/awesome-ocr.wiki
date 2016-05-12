@@ -13,8 +13,11 @@ torchRBM
 
 ```
 luarocks install image
-luarocks install image
-luarocks install image
-luarocks install image
-luarocks install image
+luarocks install nn
+luarocks install cunn
+luarocks install optim
+luarocks install rnn
+luarocks install json
+luarocks install utf8
+luarocks install torchRBM
 ```
