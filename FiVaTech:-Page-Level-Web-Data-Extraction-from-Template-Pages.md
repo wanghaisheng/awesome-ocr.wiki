@@ -1,0 +1,1 @@
+deduce the template automatically
