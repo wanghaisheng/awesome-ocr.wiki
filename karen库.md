@@ -1,0 +1,1 @@
+[kraken is a turn-key OCR system forked from ocropus. It is intended to rectify a number of issues while preserving (mostly) functional equivalence.](http://kraken.re/)
