@@ -1,8 +1,68 @@
 ## 运行镜像
 [wanghs@db2 docker-umaru]$ docker run -it -v /home/wanghs/ocr/docker-umaru/work/pic_simsun_20words_1line:/umaru/work datacenter/umaru /bin/bash
 
+## 配置文件
+```
+root@f7138bdf3801:/umaru# cat 7000_setting.json 
+{
+  "project_name": "total_7000_words",
+  "raw_input": false,
+  "hidden_size": 800,
+  "nthread": 28,
+  "ctc_lua": false,
+  "test_every": 1000,
+  "stride": 5,
+  "save_every": 1000,
+  "gpu": false,
+  "show_every": 100,
+  "input_size": 48,
+  "clamp_size": 1,
+  "max_param_norm": false,
+  "testing_ratio": 0.9,
+  "momentum": 0.9,
+  "dropout_rate": 0,
+  "max_iter": 10000000000,
+  "feature_size": 240,
+  "learning_rate": 0.0001,
+  "training_list_file": "all-trainning.txt",
+  "omp_threads": 1,
+  "recurrent_unit": "gru",
+  "windows_size": 10
+}
 
+```
+## 开始训练
+```
+root@f7138bdf3801:/umaru# th main.lua -setting  7000_setting.json 
+[0.0001][0.0001]loading setting file 7000_setting.json	
+[0.0010][0.0010]setting file loaded successfully.	
+[program started on Mon May 16 06:21:55 2016]	
+[command line arguments]	
+project_name	total_7000_words	
+raw_input	false	
+hidden_size	800	
+nthread	28	
+ctc_lua	false	
+test_every	1000	
+testing_ratio	0.9	
+show_every	100	
+recurrent_unit	gru	
+input_size	48	
+clamp_size	1	
+max_param_norm	false	
+omp_threads	1	
+training_list_file	all-trainning.txt	
+momentum	0.9	
+dropout_rate	0	
+max_iter	10000000000	
+save_every	1000	
+learning_rate	0.0001	
+feature_size	240	
+stride	5	
+gpu	false	
+windows_size	10	
 
+```
 
 
 
