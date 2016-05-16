@@ -1,5 +1,6 @@
 ## 运行镜像
-docker run /home/wanghs/ocr/docker-umaru/work/pic_simsun_20words_1line:/umaru/work datacenter/umaru /bin/bash
+[wanghs@db2 docker-umaru]$ docker run -it -v /home/wanghs/ocr/docker-umaru/work/pic_simsun_20words_1line:/umaru/work datacenter/umaru /bin/bash
+
 
 
 
