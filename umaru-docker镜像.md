@@ -1,3 +1,12 @@
+## 运行镜像
+docker run /home/wanghs/ocr/docker-umaru/work/pic_simsun_20words_1line:/umaru/work datacenter/umaru /bin/bash
+
+
+
+
+
+
+
 1.torch的docker镜像
 https://github.com/vifino/docker-torch-alpine
 
