@@ -3,6 +3,45 @@ https://github.com/vifino/docker-torch-alpine
 
 最终选择基于ubuntu的
 ```
+[wanghs@db2 docker-umaru]$ cat Dockerfile
+From datacenter/torch7-ubuntu
+
+
+# install cuda before cunn
+#RUN   apt-get update  && \
+#     apt-get -y install linux-generic && \
+#     dpkg -i cuda-repo-ubuntu1404-7-5-local_7.5-18_amd64.deb  && \
+#     apt-get update && \
+#     apt-get install cuda && \
+#     echo "export PATH=/usr/local/cuda/bin/:\$PATH; export LD_LIBRARY_PATH=/usr/local/cuda/lib64/:\$LD_LIBRARY_PATH; " >>~/.bashrc && source ~/.bashrc
+
+
+RUN	luarocks install image 
+#	luarocks install cunn && \
+RUN	luarocks install optim 
+RUN	luarocks install rnn 
+RUN	luarocks install json 
+RUN	luarocks install utf8 
+
+# 已经包含在源码中
+#RUN git clone https://github.com/nhammerla/torchRBM && cd torchRBM 
+#RUN  luarocks install torchRBM
+
+
+
+
+RUN git clone https://github.com/edward-zhu/umaru.git && \
+    cd umaru && mkdir work && \
+    ./build.sh
+
+WORKDIR /umaru/work
+VOLUME /umaru/work
+
+[wanghs@db2 docker-umaru]$ 
+
+```
+
+```
 FROM ubuntu:14.04
 MAINTAINER Soumith Chintala <soumith@gmail.com>
 RUN apt-get update
