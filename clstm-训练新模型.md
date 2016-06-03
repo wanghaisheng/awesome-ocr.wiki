@@ -27,7 +27,7 @@ ERROR 70000 1.18502     3228 2724
 ERROR 80000 1.08944     3228 2963
 
 经过一些次数的迭代，选择几张图片测试模型是否能够识别其中的汉字
-
+```
 root@50975028315f:/clstm# cat ./test-ocr-2.sh
 #!/bin/bash
 set -ea
@@ -39,5 +39,6 @@ load=xps-390400.clstm ./clstmocr _ocrtest.txt | \
     grep -s "明3758"
 #rm -f _ocrtest-200.clstm _ocrtest.txt
 trap "echo clstmocrtrain OK" EXIT
+```
 
 
