@@ -62,4 +62,4 @@ WORKDIR /work
 
 
 ```
-docker run -it -v /home/wanghs/ocr/ocr-training-material/trainning_data/:/work datacenter/clstm-ocr /bin/bash
+docker run -d --name xps-total -v /home/wanghs/ocr/ocr-training-material/trainning_data/:/work datacenter/clstm-ocr
