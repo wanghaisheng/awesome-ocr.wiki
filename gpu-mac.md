@@ -113,3 +113,6 @@ http://blog.csdn.net/qianqing13579/article/details/51164463
 
 说明CUDA版本不支持显卡
 解决方案： 1. 安装显卡驱动 2.安装低版本的CUDA
+
+历史版本下载地址
+https://developer.nvidia.com/cuda-toolkit-archive
