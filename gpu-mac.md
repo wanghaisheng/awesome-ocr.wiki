@@ -122,3 +122,5 @@ http://blog.csdn.net/qianqing13579/article/details/51164463
 
 历史版本下载地址
 https://developer.nvidia.com/cuda-toolkit-archive
+
+https://devtalk.nvidia.com/default/topic/941218/cuba-8-0rc-installation-problem-on-el-capitan-macbook-pro-a1398-/   
