@@ -107,3 +107,9 @@ Supported MAC OS X
 
     10.11.x
     10.10.x
+
+https://github.com/torch/cutorch/issues/435
+http://blog.csdn.net/qianqing13579/article/details/51164463
+
+说明CUDA版本不支持显卡
+解决方案： 1. 安装显卡驱动 2.安装低版本的CUDA
