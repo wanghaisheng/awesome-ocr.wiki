@@ -1,5 +1,5 @@
 http://blog.wenhaolee.com/run-keras-on-mac-os-with-gpu/
-
+问题1    
 ```
 ➜  examples git:(master) sudo pip install keras
 Password:
@@ -32,7 +32,7 @@ Downloading data from https://s3.amazonaws.com/text-datasets/imdb.pkl
 
 ```
 
-
+问题2     
 ```
 ➜  bin ./nvcc --version
 nvcc: NVIDIA (R) Cuda compiler driver
@@ -71,3 +71,11 @@ CUDA Version 7.5.19
 
 安装了cuda7.5.27  问题解决
 
+
+问题3      
+```
+➜  examples git:(master) THEANO_FLAGS=mode=FAST_RUN,device=gpu,floatX=float32 python3 imdb_cnn.py
+Using Theano backend.
+WARNING (theano.sandbox.cuda): CUDA is installed, but device gpu is not available  (error: Unable to get the number of gpus available: CUDA driver version is insufficient for CUDA runtime version)
+
+```
