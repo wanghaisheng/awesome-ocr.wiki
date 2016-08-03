@@ -78,4 +78,32 @@ CUDA Version 7.5.19
 Using Theano backend.
 WARNING (theano.sandbox.cuda): CUDA is installed, but device gpu is not available  (error: Unable to get the number of gpus available: CUDA driver version is insufficient for CUDA runtime version)
 
+
+➜  bin ./nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2015 NVIDIA Corporation
+Built on Mon_Apr_11_13:23:40_CDT_2016
+Cuda compilation tools, release 7.5, V7.5.26
+
+
 ```
+
+答案
+http://stackoverflow.com/questions/33669258/what-can-i-do-against-cuda-driver-version-is-insufficient-for-cuda-runtime-vers
+
+下载新的驱动
+http://www.nvidia.com/object/mac-driver-archive.html
+http://www.nvidia.com/object/macosx-cuda-7.5.30-driver.html
+
+New Release 7.5.30
+
+    CUDA driver update to support MAC OS X 10.11.5, macOS 10.12 Developer Preview and NVIDIA display driver 346.03.10f01
+
+Recommended CUDA version(s):
+
+    CUDA 7.5
+
+Supported MAC OS X
+
+    10.11.x
+    10.10.x
