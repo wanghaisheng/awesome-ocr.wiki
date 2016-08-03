@@ -124,3 +124,38 @@ http://blog.csdn.net/qianqing13579/article/details/51164463
 https://developer.nvidia.com/cuda-toolkit-archive
 
 https://devtalk.nvidia.com/default/topic/941218/cuba-8-0rc-installation-problem-on-el-capitan-macbook-pro-a1398-/   
+
+
+0803晚上尝试
+```
+➜  examples git:(master) THEANO_FLAGS=mode=FAST_RUN,device=gpu,floatX=float32 python3 imdb_cnn.py
+Using Theano backend.
+WARNING (theano.sandbox.cuda): CUDA is installed, but device gpu is not available  (error: Unable to get the number of gpus available: CUDA driver version is insufficient for CUDA runtime version)
+Loading data...
+Downloading data from https://s3.amazonaws.com/text-datasets/imdb.pkl
+33202176/33213513 [============================>.] - ETA: 0s20000 train sequences
+5000 test sequences
+Pad sequences (samples x time)
+X_train shape: (20000, 400)
+X_test shape: (5000, 400)
+Build model...
+Train on 20000 samples, validate on 5000 samples
+Epoch 1/2
+20000/20000 [==============================] - 77s - loss: 0.4516 - acc: 0.7715 - val_loss: 0.3068 - val_acc: 0.8712
+Epoch 2/2
+20000/20000 [==============================] - 75s - loss: 0.2882 - acc: 0.8825 - val_loss: 0.2885 - val_acc: 0.8752
+➜  examples git:(master) THEANO_FLAGS=mode=FAST_RUN python3 imdb_cnn.py
+Using Theano backend.
+Loading data...
+20000 train sequences
+5000 test sequences
+Pad sequences (samples x time)
+X_train shape: (20000, 400)
+X_test shape: (5000, 400)
+Build model...
+Train on 20000 samples, validate on 5000 samples
+Epoch 1/2
+20000/20000 [==============================] - 85s - loss: 0.4516 - acc: 0.7715 - val_loss: 0.3068 - val_acc: 0.8712
+Epoch 2/2
+20000/20000 [==============================] - 101s - loss: 0.2882 - acc: 0.8825 - val_loss: 0.2885 - val_acc: 0.8752
+```
