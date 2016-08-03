@@ -1,4 +1,10 @@
-http://blog.wenhaolee.com/run-keras-on-mac-os-with-gpu/
+http://blog.wenhaolee.com/run-keras-on-mac-os-with-gpu/        
+http://daoyuan.li/installing-theano-and-cuda-on-mac-os-x/        
+http://hoondy.com/2015/04/03/how-to-install-caffe-on-mac-os-x-10-10-for-dummies-like-me/       
+http://www.pyimagesearch.com/2014/10/06/experience-cudamat-deep-belief-networks-python/       
+https://github.com/tensorflow/tensorflow/issues/491       
+ 
+
 问题1    
 ```
 ➜  examples git:(master) sudo pip install keras
