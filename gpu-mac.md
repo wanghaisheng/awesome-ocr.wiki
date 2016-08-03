@@ -1,3 +1,5 @@
+http://blog.wenhaolee.com/run-keras-on-mac-os-with-gpu/
+
 ```
 ➜  examples git:(master) sudo pip install keras
 Password:
@@ -29,4 +31,43 @@ Downloading data from https://s3.amazonaws.com/text-datasets/imdb.pkl
   319488/33213513 [..............................] - ETA: 12264s
 
 ```
+
+
+```
+➜  bin ./nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2015 NVIDIA Corporation
+Built on Thu_Sep_24_00:26:39_CDT_2015
+Cuda compilation tools, release 7.5, V7.5.19
+
+nvcc fatal   : The version ('70300') of the host compiler ('Apple clang') is not supported
+
+➜  bin clang -v
+Apple LLVM version 7.3.0 (clang-703.0.31)
+Target: x86_64-apple-darwin15.6.0
+Thread model: posix
+InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+
+```
+解决方案
+https://github.com/arrayfire/arrayfire/issues/1384
+https://gist.github.com/zchee/7833bf67013e83523181
+http://blog.cgfm.jp/garyu/archives/3314
+stackoverflow.com/questions/36250949/revert-apple-clang-version-for-nvcc
+http://makeclean.iobloggo.com/479/apple-clang-730-osx-10114-and-cuda-sdk-7520-problem/&cid=100891
+
+经确认是CUDA版本太低
+➜  cuda git:(master) ls
+CUDA_Toolkit_Release_Notes.txt lib64
+EULA.txt                       libnsight
+bin                            libnvvp
+doc                            nvvm
+extras                         samples
+include                        src
+jre                            tools
+lib                            version.txt
+➜  cuda git:(master) cat version.txt 
+CUDA Version 7.5.19
+
+安装了cuda7.5.27  问题解决
 
