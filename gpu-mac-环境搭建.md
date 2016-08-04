@@ -161,3 +161,6 @@ Epoch 1/2
 Epoch 2/2
 20000/20000 [==============================] - 101s - loss: 0.2882 - acc: 0.8825 - val_loss: 0.2885 - val_acc: 0.8752
 ```
+最终该问题在尝试了所有CUDA 6.5 7.0 7.5 8.0 之后 才从
+http://developer.download.nvidia.com/compute/cuda/8.0/secure/rc1/docs/sidebar/CUDA_Installation_Guide_Mac.pdf?autho=1470325753_bab3e22698b5fa610bf8eef8b604c712&file=CUDA_Installation_Guide_Mac.pdf
+找到原因  xcode没有安装 
