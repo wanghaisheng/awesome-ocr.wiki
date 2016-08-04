@@ -4,6 +4,8 @@ http://hoondy.com/2015/04/03/how-to-install-caffe-on-mac-os-x-10-10-for-dummies-
 http://www.pyimagesearch.com/2014/10/06/experience-cudamat-deep-belief-networks-python/       
 https://github.com/tensorflow/tensorflow/issues/491       
  
+http://developer.download.nvidia.com/compute/cuda/8.0/secure/rc1/docs/sidebar/CUDA_Installation_Guide_Mac.pdf?autho=1470278191_c0a9259abbf52100b60574b30a675020&file=CUDA_Installation_Guide_Mac.pdf       
+
 
 问题1    
 ```
