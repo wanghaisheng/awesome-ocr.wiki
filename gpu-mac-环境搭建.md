@@ -164,3 +164,30 @@ Epoch 2/2
 最终该问题在尝试了所有CUDA 6.5 7.0 7.5 8.0 之后 才从
 http://developer.download.nvidia.com/compute/cuda/8.0/secure/rc1/docs/sidebar/CUDA_Installation_Guide_Mac.pdf?autho=1470325753_bab3e22698b5fa610bf8eef8b604c712&file=CUDA_Installation_Guide_Mac.pdf
 找到原因  xcode没有安装 
+
+卸载之前的安装
+```
+➜  local git:(master) sudo rm -r cuda
+➜  local git:(master) cd /Library/Frameworks 
+➜  Frameworks ls
+AEProfiling.framework      NyxAudioAnalysis.framework
+AERegistration.framework   PluginManager.framework
+AudioMixEngine.framework   R.framework
+CUDA.framework             iTunesLibrary.framework
+GTK+.framework
+➜  Frameworks sudo rm -r CUDA.framework 
+➜  release sudo rm -r /Developer/NVIDIA 
+```
+
+
+	
+
+CUDA Driver:
+
+rm -r /usr/local/cuda
+rm -r /Library/Frameworks/CUDA.framework
+
+CUDA Toolkit:
+
+rm -r /Developer/NVIDIA
+
