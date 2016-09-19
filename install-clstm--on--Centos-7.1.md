@@ -9,5 +9,8 @@ libzmq3-dev libzmq3 libzmqpp-dev libzmqpp3 libpng12-dev
 cd /usr/local/include && hg clone http://bitbucket.org/eigen/eigen eigen3 && hg up tensorflow_fix && cd -
 ```
 
-centos上依赖库的安装
+centos上依赖库的安装          
 yum install  scons mercurial hdf5-devel zeromq3-devel protobuf protobuf-devel protobuf-compiler  protobuf-python python-h5py
+
+
+cd /usr/local/include && hg clone http://bitbucket.org/eigen/eigen eigen3 && cd eigen3 &&  hg up tensorflow_fix && cd -
