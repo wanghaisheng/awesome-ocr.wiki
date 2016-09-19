@@ -43,3 +43,43 @@ make -j8
 after done, copy libraries from /lib and /bin.
 
 ```
+
+
+```
+
+
+    install all the required packages using yum
+
+    yum groupinstall "Development Tools" 
+    yum install gcc 
+    yum install cmake 
+    yum install git
+    yum install gtk2-devel
+    yum install pkgconfig 
+    yum install numpy 
+    yum install ffmpeg
+
+    Create working directory and check out the source code
+
+    mkdir /opt/working
+    cd /opt/working
+    git clone https://github.com/Itseez/opencv.git
+    cd opencv
+    git checkout tags/2.4.8.2
+
+    Create the Makefile
+
+    mkdir release
+    cd release
+    cmake -D CMAKE_BUILD_TYPE=RELEASE -D CMAKE_INSTALL_PREFIX=/usr/local ..
+
+    If using cmake version 2.6-patch 4 (check with cmake --version), then you'll need to comment out a line in the build. Comment out string(MD5 hash "${lines}") on line 50 in /opt/working/opencv/cmake/cl2cpp.cmake. Other options (including updating cmake) can be found at here.
+
+    Build and install
+
+    cd /opt/working/opencv/release
+    make
+    make install
+
+
+```
