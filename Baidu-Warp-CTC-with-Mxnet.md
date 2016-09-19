@@ -17,6 +17,11 @@ gcc 版本 4.8.5 20150623 (Red Hat 4.8.5-4) (GCC)
 
 
 ```
+
+
+sudo yum install atlas-devel opencv 
+
+
 [wanghs@db2 ~]$ git clone  https://github.com/xianyi/OpenBLAS
 make
 make install PREFIX=/opt/OpenBLAS
