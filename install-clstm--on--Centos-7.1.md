@@ -10,4 +10,4 @@ cd /usr/local/include && hg clone http://bitbucket.org/eigen/eigen eigen3 && hg 
 ```
 
 centos上依赖库的安装
-yum install  scons mercurial hdf5-devel zeromq-devel protobuf protobuf-devel protobuf-compiler  protobuf-python python-h5py
+yum install  scons mercurial hdf5-devel zeromq3-devel protobuf protobuf-devel protobuf-compiler  protobuf-python python-h5py
