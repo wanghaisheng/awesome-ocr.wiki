@@ -18,15 +18,15 @@ gcc 版本 4.8.5 20150623 (Red Hat 4.8.5-4) (GCC)
 
 ```
 
-
-sudo yum install atlas-devel opencv 
-
+## install openBLAS
 
 [wanghs@db2 ~]$ git clone  https://github.com/xianyi/OpenBLAS
 make
 make install PREFIX=/opt/OpenBLAS
 ```
 
+## install opencv
+```
 [wanghs@db2 build]$  cmake -DBUILD_SHARED_LIBS=OFF -DENABLE_PRECOMPILED_HEADERS=OFF ..
 -- Detected version of GNU GCC: 48 (408)
 -- Found ZLIB: /lib64/libz.so (found suitable version "1.2.7", minimum required is "1.2.3")
@@ -691,9 +691,11 @@ Install the project...
 -- Installing: /usr/local/bin/opencv_traincascade
 -- Installing: /usr/local/bin/opencv_createsamples
 -- Installing: /usr/local/bin/opencv_annotation
+```
 
+### change env  
 Cat /etc/profile
-
+```
   export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
 
   export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
@@ -702,8 +704,175 @@ Cat /etc/profile
 -L/usr/local/lib -lopencv_calib3d -lopencv_core -lopencv_features2d -lopencv_flann -lopencv_highgui -lopencv_imgcodecs -lopencv_imgproc -lopencv_ml -lopencv_objdetect -lopencv_photo -lopencv_shape -lopencv_stitching -lopencv_superres -lopencv_video -lopencv_videoio -lopencv_videostab
 
 
+```
+
+## install mxnet
+
+```
+
+config.mk
+```
+[wanghs@db2 mxnet]$ cat config.mk
+#-------------------------------------------------------------------------------
+#  Template configuration for compiling mxnet
+#
+#  If you want to change the configuration, please use the following
+#  steps. Assume you are on the root directory of mxnet. First copy the this
+#  file so that any local changes will be ignored by git
+#
+#  $ cp make/config.mk .
+#
+#  Next modify the according entries, and then compile by
+#
+#  $ make
+#
+#  or build in parallel with 8 threads
+#
+#  $ make -j8
+#-------------------------------------------------------------------------------
+
+#---------------------
+# choice of compiler
+#--------------------
+
+export CC = gcc
+export CXX = g++
+export NVCC = nvcc
+
+# whether compile with debug
+DEBUG = 0
+
+# the additional link flags you want to add
+#ADD_LDFLAGS =
+ADD_LDFLAGS = -L /opt/OpenBLAS/lib
+# the additional compile flags you want to add
+#ADD_CFLAGS =
+ADD_CFLAGS = -I /opt/OpenBLAS/include
+#---------------------------------------------
+# matrix computation libraries for CPU/GPU
+#---------------------------------------------
+
+# whether use CUDA during compile
+USE_CUDA = 0
+
+# add the path to CUDA library to link and compile flag
+# if you have already add them to environment variable, leave it as NONE
+# USE_CUDA_PATH = /usr/local/cuda
+USE_CUDA_PATH = NONE
+
+# whether use CuDNN R3 library
+USE_CUDNN = 0
+
+# whether use cuda runtime compiling for writing kernels in native language (i.e. Python)
+USE_NVRTC = 0
+
+# whether use opencv during compilation
+# you can disable it, however, you will not able to use
+# imbin iterator
+USE_OPENCV = 1
+
+# use openmp for parallelization
+USE_OPENMP = 1
+
+# choose the version of blas you want to use
+# can be: mkl, blas, atlas, openblas
+# in default use atlas for linux while apple for osx
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S), Darwin)
+USE_BLAS = apple
+else
+USE_BLAS = atlas
+endif
+
+# add path to intel library, you may need it for MKL, if you did not add the path
+# to environment variable
+USE_INTEL_PATH = NONE
+
+# If use MKL, choose static link automatically to allow python wrapper
+ifeq ($(USE_BLAS), mkl)
+USE_STATIC_MKL = 1
+else
+USE_STATIC_MKL = NONE
+endif
+
+#----------------------------
+# Settings for power arch
+#----------------------------
+ARCH := $(shell uname -a)
+ifneq (,$(filter $(ARCH), powerpc64le ppc64le))
+        USE_SSE=0
+else
+        USE_SSE=1
+endif
+
+#----------------------------
+# distributed computing
+#----------------------------
+
+# whether or not to enable multi-machine supporting
+USE_DIST_KVSTORE = 0
+
+# whether or not allow to read and write HDFS directly. If yes, then hadoop is
+# required
+USE_HDFS = 0
+
+# path to libjvm.so. required if USE_HDFS=1
+LIBJVM=$(JAVA_HOME)/jre/lib/amd64/server
+
+# whether or not allow to read and write AWS S3 directly. If yes, then
+# libcurl4-openssl-dev is required, it can be installed on Ubuntu by
+# sudo apt-get install -y libcurl4-openssl-dev
+USE_S3 = 0
+
+#----------------------------
+# additional operators
+#----------------------------
+
+# path to folders containing projects specific operators that you don't want to put in src/operators
+EXTRA_OPERATORS =
 
 
+#----------------------------
+# plugins
+#----------------------------
+
+# whether to use caffe integration. This requires installing caffe.
+# You also need to add CAFFE_PATH/build/lib to your LD_LIBRARY_PATH
+# CAFFE_PATH = $(HOME)/caffe
+# MXNET_PLUGINS += plugin/caffe/caffe.mk
+
+# whether to use torch integration. This requires installing torch.
+# You also need to add TORCH_PATH/install/lib to your LD_LIBRARY_PATH
+# TORCH_PATH = $(HOME)/torch
+# MXNET_PLUGINS += plugin/torch/torch.mk
+
+WARPCTC_PATH = $(HOME)/warp-ctc
+MXNET_PLUGINS += plugin/warpctc/warpctc.mk
+
+# whether to use sframe integration. This requires build sframe
+# git@github.com:dato-code/SFrame.git
+# SFRAME_PATH = $(HOME)/SFrame
+# MXNET_PLUGINS += plugin/sframe/plugin.mk
+#
+#
+
+
+
+USE_BLAS = openblas
+```
+
+change Makefile because **opencv_legacy** is gone in openCV3
+```
+# setup opencv
+ifeq ($(USE_OPENCV), 1)
+        CFLAGS += -DMXNET_USE_OPENCV=1 `pkg-config --cflags opencv`
+        LDFLAGS += `pkg-config --libs opencv`
+#       LDFLAGS += -lopencv_calib3d -lopencv_imgproc -lopencv_contrib -lopencv_legacy -lopencv_core -lopencv_highgui
+        BIN += bin/im2rec
+```
+
+## try warp-ctc example
+```
 [wanghs@db2 mxnet]$ cd example/warpctc/
 [wanghs@db2 warpctc]$ python lstm
 lstm_ocr.py  lstm.py
@@ -755,3 +924,4 @@ Traceback (most recent call last):
   File "lstm_ocr.py", line 11, in <module>
     from captcha.image import ImageCaptcha
 ImportError: No module named captcha.image
+```
