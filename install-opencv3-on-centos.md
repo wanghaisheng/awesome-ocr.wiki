@@ -30,6 +30,9 @@ cd opencv-3.0.0
 mkdir build
 cd build
 cmake -DBUILD_SHARED_LIBS=OFF  -DENABLE_PRECOMPILED_HEADERS=OFF ..
+make
+sudo make install
+
 ```
 After cmake done, check tow points:
 1. java in OpenCV modules to be build list.
