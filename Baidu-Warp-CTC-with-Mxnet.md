@@ -925,3 +925,12 @@ Traceback (most recent call last):
     from captcha.image import ImageCaptcha
 ImportError: No module named captcha.image
 ```
+
+
+
+修改 toy_ctc.py lstm_ocr.py 即可使用多cpu进行训练
+```
+    contexts = [mx.context.cpu(8)]
+```
+
+```
