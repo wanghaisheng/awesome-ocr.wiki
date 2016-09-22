@@ -708,7 +708,7 @@ Cat /etc/profile
 
 ## install mxnet
 
-```
+
 
 config.mk
 ```
