@@ -202,6 +202,18 @@ This has five outputs:
 * book/0001/01000{1,2,3,4}.bin.png are the extracted line images (above).
 
 
+表格数据的切分
+https://github.com/tmbdev/ocropy/issues/115 
+```
+    The number of connected components is part of some plausibility checks which will refuse "abnormal" input. However, in your case you can just skip these test with the -n option.
+
+    Actually, you need to increase that number, because you have more than 2 whitespace separator for columns. Try
+
+ocropus-gpageseg -n --debug --maxcolseps 7 --maxlines 500 0001.bin.png
+
+Here is the debug picture animation with increasing the maxcolseps-value from 0 to 7 (by 1 each time):
+```
+![](https://cloud.githubusercontent.com/assets/5199995/19205841/238846cc-8ce5-11e6-852c-ed5422fde456.gif)
 
 ## Character Recognition
 
