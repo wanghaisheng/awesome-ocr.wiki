@@ -1,0 +1,1 @@
+ https://github.com/Tiryoh/opencv3_setup_scripts_ubuntu.git
