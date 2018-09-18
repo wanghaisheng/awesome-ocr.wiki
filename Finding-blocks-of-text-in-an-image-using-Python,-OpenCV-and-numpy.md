@@ -31,7 +31,7 @@ The best we can do is come up with ways of breaking down the problem in terms of
 
 First off, I applied the [canny edge detector](http://en.wikipedia.org/wiki/Canny_edge_detector) to the image. This produces white pixels wherever there's an edge in the original image. It yields something like this:
 
-<div class="center">![](http://www.danvk.org/images/edges.png)</div>
+![](http://www.danvk.org/images/edges.png)
 
 This removes most of the background noise from the image and turns the text regions into bright clumps of edges. It turns the borders into long, crisp lines.
 
