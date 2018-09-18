@@ -39,13 +39,13 @@ The sources of edges in the image are the borders and the text. To zero in on th
 
 One really effective way to do this is with a [rank filter](http://scikit-image.org/docs/dev/auto_examples/applications/plot_rank_filters.html). This essentially replaces a pixel with something like the median of the pixels to its left and right. The text areas have lots of white pixels, but the borders consist of just a thin, 1 pixel line. The areas around the borders will be mostly black, so the rank filter will eliminate them. Here's what the image looks like after applying a vertical and horizontal rank filter:
 
-<div class="center">![](http://www.danvk.org/images/edges-rankfilter.png)</div>
+![](http://www.danvk.org/images/edges-rankfilter.png)
 
 The borders are gone but the text is still there! Success!
 
 While this is effective, it still leaves bits of text _outside_ the borders (look at the top left and bottom right). That may be fine for some applications, but I wanted to eliminate these because they're typically uninteresting and can confuse later operations. So instead of applying the rank filter, I found the [contours](http://docs.opencv.org/trunk/doc/py_tutorials/py_imgproc/py_contours/py_contours_begin/py_contours_begin.html) in the edge image. These are sets of white pixels which are connected to one another. The border contours are easy to pick out: they're the ones whose [bounding box](http://en.wikipedia.org/wiki/Minimum_bounding_box) covers a large fraction of the image:
 
-<div class="center">![](http://www.danvk.org/images/edges-bordercontour.png)</div>
+![](http://www.danvk.org/images/edges-bordercontour.png)
 
 With polygons for the borders, it's easy to black out everything outside them.
 
@@ -67,7 +67,7 @@ The set of all possible crops is quite large: _W_<sup>2</sup>_H_<sup>2</sup>, wh
 
 The saving grace is that most crops don't make much sense. We can simplify the problem by finding individual chunks of text. To do this, we apply [binary dilation](http://homepages.inf.ed.ac.uk/rbf/HIPR2/dilate.htm) to the de-bordered edge image. This "bleeds" the white pixels into one another. We do this repeatedly until there are only a few connected components. Here's what it looks like:
 
-<div class="center">![](http://www.danvk.org/images/edges-dilated.png)</div>
+![](http://www.danvk.org/images/edges-dilated.png)
 
 As we hoped, the text areas have all bled into just a few components. There are five connected components in this image. The white blip in the top right corresponds to the "Q" in the original image.
 
@@ -77,7 +77,7 @@ There are 2<sup>_N_</sup> possible combinations of subsets to examine. In practi
 
 Here's what that procedure produces for this image:
 
-<div class="center">![](http://www.danvk.org/images/edges-chosen.png)</div>
+![](http://www.danvk.org/images/edges-chosen.png)
 
 The components are ordered as described above. Component #1 contains the most white pixels in the original image. The first four components are accepted and the fifth is rejected because it hurts the F1 score:
 
@@ -89,7 +89,7 @@ The components are ordered as described above. Component #1 contains the most wh
 
 Applying this crop to the original image, you get this:
 
-<div class="center">![](http://www.danvk.org/images/milstein-cropped.jpg)</div>
+![](http://www.danvk.org/images/milstein-cropped.jpg)
 
 That's 875x233, whereas the original was 1328x2048\. That's a **92.5% decrease in the number of pixels, with no loss of text**! This will help any OCR tool focus on what's important, rather than the noise. It will also make OCR run faster, since it can work with smaller images.
 
